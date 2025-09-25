@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build & Run Kotlin",
+            "type": "shell",
+            "command": "${env:KOTLIN_HOME}\\bin\\kotlinc.bat",
+            "args": [
+                "${file}",
+                "-include-runtime",
+                "-d",
+                "\"${fileDirname}\\${fileBasenameNoExtension}.jar\"",
+                "&&",
+                "java",
+                "-jar",
+                "\"${fileDirname}\\${fileBasenameNoExtension}.jar\""
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
